@@ -10,16 +10,59 @@ def populate(dim,chars):
         board.append(row)
     return board
 
-def render(arr,d):
-    for r in range(d[0]):
-        for c in range(d[1]):
+def render(arr,dim):
+    for r in range(dim[0]):
+        for c in range(dim[1]):
             print(arr[r][c], end=" ")
         print()
+
+def get_pos(val,arr,dim):
+    for r in range(dim[0]):
+            for c in range(dim[1]):
+                if arr[r][c] == val:
+                    return (r,c)
+
+def move(val,arr,dim,stored = (-1,-1)):
+    if stored[0] == -1:
+        pos = get_pos('@',arr,dim)
+    else:
+        pos = stored
+    for p in [(-1,0),(0,1),(1,0),(0,-1)]: #clockwise; so up, right, down, left
+        sel_r = pos[0]+p[0]
+        sel_c = pos[1]+p[1]
+        if (0 <= sel_r < d[0]) and (0 <= sel_c < d[1]): #selected position is not off-board
+            if val == arr[sel_r][sel_c]: #selected position is the user requested block to move
+                print(pos[0],pos[1])
+                arr[pos[0]][pos[1]] = val
+                arr[sel_r][sel_c] = '@'
+                return (sel_r,sel_c) #get new @ position
+    return pos #block was not in movable range, @ position not changed
 rows = int(input("Puzzle Rows?\n"))
 cols = int(input("Puzzle Cols?\n"))
 d = [rows,cols]
 size = rows*cols
 charset = [chr(n) for n in range(64,64+(size))]
-goal_set = random.sample(charset,size)
-init_board = populate(d,charset)
-render(init_board,d)
+cur_set = random.sample(charset,size)
+cur_board = populate(d,cur_set)
+goal_board = populate(d,charset)
+
+#gameloop start
+print("Your goal:")
+render(goal_board,d)
+print("--------------------")
+cur_pos = (-1,-1) #unknown current position)
+while(cur_board != goal_board):
+    while True:
+        render(cur_board,d)
+        print("Move?")
+        sel = input()
+        if sel not in charset:
+            print("Block Doesn't Exist")
+        else:
+            new_pos = move(sel,cur_board,d,cur_pos)
+            if new_pos == cur_pos:
+                print("Invalid Move")
+            else:
+                break
+render(cur_board,d)
+print("Solved!")
