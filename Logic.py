@@ -54,9 +54,13 @@ cur_pos = get_pos('@',cur_board,d)
 while(cur_board != goal_board):
     while True:
         render(cur_board,d)
-        print("Move?")
+        print("Move? (or type goal to view your goal again)")
         sel = input()
-        if sel not in charset:
+        if sel == 'goal':
+            print("Your goal:")
+            render(goal_board,d)
+            print("--------------------")
+        elif sel not in charset:
             print("Block Doesn't Exist")
         else:
             new_pos = move(sel,cur_board,d,cur_pos)
