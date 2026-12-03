@@ -50,7 +50,7 @@ goal_board = populate(d,charset)
 print("Your goal:")
 render(goal_board,d)
 print("--------------------")
-cur_pos = (-1,-1) #unknown current position)
+cur_pos = get_pos('@',cur_board,d)
 while(cur_board != goal_board):
     while True:
         render(cur_board,d)
@@ -63,6 +63,7 @@ while(cur_board != goal_board):
             if new_pos == cur_pos:
                 print("Invalid Move")
             else:
+                cur_pos = new_pos
                 break
 render(cur_board,d)
 print("Solved!")
