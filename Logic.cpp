@@ -54,11 +54,20 @@ struct puzzle{
 int main(){
     int rows;
     int cols;
-    cout << "Puzzle rows?"<<endl;
-    cin >> rows;
-    cout << "Puzzle cols?" <<endl;
-    cin >> cols;
-    puzzle game = puzzle(int(rows),int(cols));
+    bool fits = false;
+    while(!fits){
+        cout << "Puzzle rows?"<<endl;
+        cin >> rows;
+        cout << "Puzzle cols?" <<endl;
+        cin >> cols;
+        if(rows*cols <64){
+            fits = true;
+        }
+        else{
+            cout << "Puzzle size must be less than 64" <<endl;
+        }
+    }
+    puzzle game = puzzle(rows,cols);
     game.printGrid();
     game.printGrid(1);
 }
