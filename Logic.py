@@ -37,8 +37,14 @@ def move(val,arr,dim,stored = (-1,-1)):
                 arr[sel_r][sel_c] = '@'
                 return (sel_r,sel_c) #get new @ position
     return pos #block was not in movable range, @ position not changed
-rows = int(input("Puzzle Rows?\n"))
-cols = int(input("Puzzle Cols?\n"))
+fits = False
+while not fits:
+    rows = int(input("Puzzle Rows?\n"))
+    cols = int(input("Puzzle Cols?\n"))
+    if rows*cols <=63:
+        fits = True
+    else:
+        print("Puzzle size must not be greater than 63")
 d = [rows,cols]
 size = rows*cols
 charset = [chr(n) for n in range(64,64+(size))]
