@@ -32,7 +32,7 @@ def move(val,arr,dim,stored = (-1,-1)):
         sel_c = pos[1]+p[1]
         if (0 <= sel_r < d[0]) and (0 <= sel_c < d[1]): #selected position is not off-board
             if val == arr[sel_r][sel_c]: #selected position is the user requested block to move
-                print(pos[0],pos[1])
+                #print(pos[0],pos[1])
                 arr[pos[0]][pos[1]] = val
                 arr[sel_r][sel_c] = '@'
                 return (sel_r,sel_c) #get new @ position
