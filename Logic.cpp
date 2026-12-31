@@ -23,7 +23,7 @@ struct puzzle{
         random_device rd;
         mt19937 rng(rd());
         //shuffle
-        for(int i= (rxc-1);i>=0;i--){
+        for(int i= (rxc-1);i>0;i--){
             int j = rng() % (i+1);
             swap(board[i],board[j]);
             //tracking atpos
